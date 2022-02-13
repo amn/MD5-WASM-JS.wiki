@@ -16,7 +16,7 @@ Obviously, your script host that will load this module, is expected to contain a
 
 Below is a function that calls the `digest` procedure to practically compute a digest of a potentially very large (for computer memory) blob of data it is passed, typically a large file "on disk". Because computation necessarily blocks the execution of the script, "chunking" the file into sufficiently large chunks will have the effect of suspending execution in a manner where the user agent won't tend to related elements, like interactive elements of the Web page when attempted clicked or otherwise interacted with by the user. For this reason, the function computes chunks of such size as to always keep a minimum "frame rate" -- adjusting the chunk size according to how fast or slow the last chunk was assumed to be processed. With a preset ideal processing time, arbitrarily large streams of data can be processed by a single script execution thread without aforementioned detriment to things like UI elements etc.
 
-```
+```javascript
 import { digest } from "./MD5.js";
 
 /**
