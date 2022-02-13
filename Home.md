@@ -1,1 +1,1 @@
-Welcome to the MD5.js wiki!
+See the [User Guide](https://github.com/amn/MD5.js/wiki/User-Guide) on this Wiki.
