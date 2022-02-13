@@ -26,7 +26,7 @@ import { digest } from "./MD5.js";
 	@param {Function} get_chunk_size A function that will be called for each chunk to vend, expected to return the desired size of the chunk
 	@param {Function} map A function that is expected to return the object to vend given a chunk which originally is always a blob; for convenience when wanting to vend something else than blobs; e.g. if you want to vend the original chunk, `map` would be something like `chunk => chunk` (identity function); `map` can also return a `Promise` which will have `chunked` vend the value the promise resolves to
 	@param {Number} [offset] An offset into the file data where the first chunk will start at
-@returns 
+	@returns {Generator} An iterable object created to vend chunks of the file
 */
 function* chunked(blob, get_chunk_size, { map, offset = 0 } = {}) {
 	for(let chunk; offset < blob.size; offset += chunk.size) {
