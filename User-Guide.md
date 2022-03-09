@@ -1,6 +1,6 @@
 # Overview
 
-The module is designed to be [imported](http://tc39.es/ecma262/multipage/ecmascript-language-scripts-and-modules.html#sec-imports), e.g. with a statmeent like `import "./MD5.js"`.
+The module is designed to be [imported](http://tc39.es/ecma262/multipage/ecmascript-language-scripts-and-modules.html#sec-imports), e.g. with a statement like `import "./MD5.js"`.
 
 It currently exports a single procedure for [MD5](http://en.wikipedia.org/wiki/MD5) computation, [`digest`](http://github.com/amn/MD5.js/blob/master/MD5.js#L14). The procedure is designed to support computing of a digest of any kind of data that can be represented by object that [iterates](http://tc39.es/ecma262/#sec-iteration) over `ArrayBuffer` objects (in context of the computation referred to as "chunks" [of the data]). To reiterate, if your data can be made to be represented by an *iterable* series of `ArrayBuffer` objects, the `digest` procedure can compute an MD5 digest of it. As should be familiar, such an iterable may be an `Array`, the *iterator* object returned by a [generator function](http://tc39.es/ecma262/multipage/control-abstraction-objects.html#sec-generator-objects), and any other kind of object of your design as long as it conforms to the iterator protocol.
 
